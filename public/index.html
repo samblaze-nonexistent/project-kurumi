@@ -27,6 +27,46 @@
       </div>
       <p class="note">Web login and account sync are planned for a later milestone.</p>
     </section>
+    
+<section id="auth-panel" class="chat-panel">
+  <div class="chat-head">
+    <div>
+      <strong>Welcome back</strong>
+      <small>Your own little corner with Kurumi</small>
+    </div>
+  </div>
+
+  <form id="auth-form">
+    <input
+      id="auth-email"
+      type="email"
+      placeholder="Email address"
+      required
+    >
+
+    <input
+      id="auth-password"
+      type="password"
+      placeholder="Password"
+      minlength="8"
+      required
+    >
+
+    <button class="primary" type="submit">
+      Sign in
+    </button>
+
+    <button id="signup-button" type="button" class="secondary">
+      Create account
+    </button>
+
+    <button id="discord-login" type="button" class="secondary">
+      Continue with Discord
+    </button>
+  </form>
+
+  <p id="auth-status" role="status"></p>
+</section>
 
     <section id="chat-panel" class="chat-panel hidden" aria-label="Chat prototype">
       <div class="chat-head">
