@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130d1d">
+  <title>Project Kurumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">K</span> PROJECT KURUMI</a>
+      <span class="status"><i></i> Prototype</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">A little mischief never hurt</p>
+      <h1>Well, well…<br><em>you came to see me?</em></h1>
+      <p class="intro">A playful, theatrical AI companion inspired by Kurumi Tokisaki. Chat here or summon her on Discord.</p>
+      <div class="actions">
+        <button id="open-chat" class="primary">Enter the chat <span>↗</span></button>
+        <a class="secondary" href="#about">Discover the project</a>
+      </div>
+      <p class="note">Web login and account sync are planned for a later milestone.</p>
+    </section>
+
+    <section id="chat-panel" class="chat-panel hidden" aria-label="Chat prototype">
+      <div class="chat-head">
+        <div><strong>Kurumi</strong><small>Shared AI personality · prototype</small></div>
+        <button id="close-chat" class="icon-button" aria-label="Close chat">×</button>
+      </div>
+      <div id="messages" class="messages">
+        <div class="bubble bot">Ara ara~ You finally arrived. What shall we talk about?</div>
+      </div>
+      <form id="chat-form" class="composer">
+        <input id="message-input" maxlength="4000" placeholder="Say something…" autocomplete="off" required>
+        <button class="send" type="submit" aria-label="Send message">➤</button>
+      </form>
+      <p class="prototype-warning">Prototype only: chats are not saved and this page has no login yet. Don't enter private information.</p>
+    </section>
+
+    <section id="about" class="about">
+      <article><span>01</span><h2>One personality</h2><p>Discord and web chat share the same character instructions and AI adapter.</p></article>
+      <article><span>02</span><h2>Your own space</h2><p>Private accounts and separate conversation histories will be added before public launch.</p></article>
+      <article><span>03</span><h2>Made for mischief</h2><p>Natural conversation, playful teasing, and fictional roleplay when you want it.</p></article>
+    </section>
+    <footer>PROJECT KURUMI <span>Fan-made project · Not affiliated with Date A Live</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
