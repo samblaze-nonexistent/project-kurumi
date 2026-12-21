@@ -1,45 +1,96 @@
-const panel = document.getElementById("chat-panel");
-const messages = document.getElementById("messages");
-const form = document.getElementById("chat-form");
-const input = document.getElementById("message-input");
-const history = [];
 
-document.getElementById("open-chat").addEventListener("click", () => {
-  panel.classList.remove("hidden");
-  panel.scrollIntoView({ behavior: "smooth", block: "center" });
-  input.focus();
-});
-document.getElementById("close-chat").addEventListener("click", () => panel.classList.add("hidden"));
+const { createClient } = supabase;
 
-function addBubble(text, role) {
-  const bubble = document.createElement("div");
-  bubble.className = `bubble ${role}`;
-  bubble.textContent = text;
-  messages.appendChild(bubble);
-  messages.scrollTop = messages.scrollHeight;
-  return bubble;
+const db = createClient(
+  window.KURUMI_CONFIG.SUPABASE_URL,
+  window.KURUMI_CONFIG.SUPABASE_KEY
+);
+
+const authPanel = document.getElementById("auth-panel");
+const authForm = document.getElementById("auth-form");
+const email = document.getElementById("auth-email");
+const password = document.getElementById("auth-password");
+const status = document.getElementById("auth-status");
+
+const chatPanel = document.getElementById("chat-panel");
+
+function showStatus(message) {
+  status.textContent = message;
 }
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  const message = input.value.trim();
-  if (!message) return;
-  addBubble(message, "user");
-  input.value = "";
-  const pending = addBubble("Thinking…", "bot");
+function updateUI(session) {
+  const loggedIn = Boolean(session);
 
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history })
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Request failed");
-    pending.textContent = data.reply;
-    history.push({ role: "user", content: message }, { role: "assistant", content: data.reply });
-    if (history.length > 12) history.splice(0, history.length - 12);
-  } catch (error) {
-    pending.textContent = error.message || "Connection error. Please try again.";
+  authPanel.classList.toggle("hidden", loggedIn);
+  chatPanel.classList.add("hidden");
+
+  if (loggedIn) {
+    showStatus("");
   }
+}
+
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  showStatus("Signing in...");
+
+  const { error } = await db.auth.signInWithPassword({
+    email: email.value.trim(),
+    password: password.value
+  });
+
+  showStatus(error ? error.message : "Signed in!");
+});
+
+document.getElementById("signup-button")
+  .addEventListener("click", async () => {
+    showStatus("Creating your account...");
+
+    const { error } = await db.auth.signUp({
+      email: email.value.trim(),
+      password: password.value
+    });
+
+    showStatus(
+      error ? error.message :
+      "Account created! Check your email if confirmation is required."
+    );
+  });
+
+document.getElementById("discord-login")
+  .addEventListener("click", async () => {
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "discord",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) showStatus(error.message);
+  });
+
+document.getElementById("open-chat")
+  .addEventListener("click", async () => {
+    const { data } = await db.auth.getSession();
+
+    if (!data.session) {
+      authPanel.scrollIntoView({ behavior: "smooth" });
+      showStatus("Please sign in first.");
+      return;
+    }
+
+    chatPanel.classList.remove("hidden");
+    chatPanel.scrollIntoView({ behavior: "smooth" });
+  });
+
+document.getElementById("close-chat")
+  .addEventListener("click", () => {
+    chatPanel.classList.add("hidden");
+  });
+
+db.auth.onAuthStateChange((_event, session) => {
+  updateUI(session);
+});
+
+db.auth.getSession().then(({ data }) => {
+  updateUI(data.session);
 });
