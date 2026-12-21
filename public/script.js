@@ -61,7 +61,7 @@ document.getElementById("discord-login")
     const { error } = await db.auth.signInWithOAuth({
       provider: "discord",
       options: {
-        redirectTo: window.location.origin
+        redirectTo: window.location.origin + window.location.pathname
       }
     });
 
