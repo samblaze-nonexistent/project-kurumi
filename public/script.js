@@ -1,4 +1,7 @@
-
+const q = new URLSearchParams(location.search);
+const h = new URLSearchParams(location.hash.slice(1));
+const authError = q.get("error_description") || h.get("error_description");
+if (authError) alert(authError);
 const { createClient } = supabase;
 
 const db = createClient(
